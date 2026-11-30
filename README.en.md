@@ -8,13 +8,13 @@
 
 Grades, timetable, homework, notes, practice and college planning in one desktop app. Your data stays on your computer.
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows-2B2A27?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/124512512/scholar-board/releases/latest)
-[![Download for macOS](https://img.shields.io/badge/Download-macOS-2B2A27?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/124512512/scholar-board/releases/latest)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows-2B2A27?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Donglai-Wang/scholar-board/releases/latest)
+[![Download for macOS](https://img.shields.io/badge/Download-macOS-2B2A27?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Donglai-Wang/scholar-board/releases/latest)
 
-[![Release](https://img.shields.io/github/v/release/124512512/scholar-board?color=C4552E&label=release)](https://github.com/124512512/scholar-board/releases)
+[![Release](https://img.shields.io/github/v/release/Donglai-Wang/scholar-board?color=C4552E&label=release)](https://github.com/Donglai-Wang/scholar-board/releases)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-555)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/124512512/scholar-board?style=social)](https://github.com/124512512/scholar-board/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/Donglai-Wang/scholar-board?style=social)](https://github.com/Donglai-Wang/scholar-board/stargazers)
 
 [中文](README.md) · **English**
 
@@ -101,7 +101,7 @@ GPA, AP courses, test scores, activities and honors become an application profil
 
 ## Download and install
 
-Get the installer from [Releases](https://github.com/124512512/scholar-board/releases/latest):
+Get the installer from [Releases](https://github.com/Donglai-Wang/scholar-board/releases/latest):
 
 | System | File |
 | --- | --- |
@@ -136,7 +136,7 @@ Keys are stored encrypted on your computer only. Without keys, grades, timetable
 Requires Node.js 22 or later.
 
 ```bash
-git clone https://github.com/124512512/scholar-board.git
+git clone https://github.com/Donglai-Wang/scholar-board.git
 cd scholar-board
 npm install
 cp .env.example .env.development.local   # optional: DeepSeek and Zhipu keys for development

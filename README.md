@@ -8,13 +8,13 @@
 
 成绩、课表、作业、笔记、练习和升学规划，放进一个桌面应用。数据只存在你自己的电脑上。
 
-[![下载 Windows 版](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows-2B2A27?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/124512512/scholar-board/releases/latest)
-[![下载 macOS 版](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-macOS-2B2A27?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/124512512/scholar-board/releases/latest)
+[![下载 Windows 版](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows-2B2A27?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Donglai-Wang/scholar-board/releases/latest)
+[![下载 macOS 版](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-macOS-2B2A27?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Donglai-Wang/scholar-board/releases/latest)
 
-[![Release](https://img.shields.io/github/v/release/124512512/scholar-board?color=C4552E&label=release)](https://github.com/124512512/scholar-board/releases)
+[![Release](https://img.shields.io/github/v/release/Donglai-Wang/scholar-board?color=C4552E&label=release)](https://github.com/Donglai-Wang/scholar-board/releases)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-555)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/124512512/scholar-board?style=social)](https://github.com/124512512/scholar-board/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/Donglai-Wang/scholar-board?style=social)](https://github.com/Donglai-Wang/scholar-board/stargazers)
 
 **中文** · [English](README.en.md)
 
@@ -99,7 +99,7 @@ Scholar AI 是一个能调用 11 个工具的智能体：先查你的课表、�
 
 ## 下载和安装
 
-到 [Releases](https://github.com/124512512/scholar-board/releases/latest) 下载：
+到 [Releases](https://github.com/Donglai-Wang/scholar-board/releases/latest) 下载：
 
 | 系统 | 文件 |
 | --- | --- |
@@ -134,7 +134,7 @@ Key 只加密保存在本机。不填 Key 时，成绩、课表、日程、笔�
 需要 Node.js 22 或以上。
 
 ```bash
-git clone https://github.com/124512512/scholar-board.git
+git clone https://github.com/Donglai-Wang/scholar-board.git
 cd scholar-board
 npm install
 cp .env.example .env.development.local   # 可选：填入 DeepSeek 和智谱的 Key，开发时使用
