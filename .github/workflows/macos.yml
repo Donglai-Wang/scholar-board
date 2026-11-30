@@ -1,0 +1,192 @@
+# Builds the macOS installer (one universal DMG for Apple Silicon and Intel) and tests it on
+# every macOS version and CPU type GitHub offers. Runs when code changes are pushed to main,
+# or by hand from the Actions tab ("Run workflow").
+#
+# The DMG built here is the PUBLIC build: it contains no API keys, because build artifacts of a
+# public repository can be downloaded by any GitHub user. Users enter their own keys in Settings.
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   DEEPSEEK_KEY, ZHIPU_KEY  — used only inside the test jobs, to run the AI end-to-end tests
+#                              against a local development build that is never uploaded.
+#                              "Run workflow" with "contest" ticked embeds them into the DMG
+#                              instead; that is refused while the repository is public.
+name: macOS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'build/**'
+      - 'resources/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'electron-builder.yml'
+      - 'electron.vite.config.ts'
+      - '.github/workflows/macos.yml'
+  workflow_dispatch:
+    inputs:
+      contest:
+        description: 'Contest build with the API keys built in (private repository only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: Asia/Shanghai
+  # .npmrc points at a mirror in China; GitHub's runners are faster with the default sources.
+  ELECTRON_MIRROR: https://github.com/electron/electron/releases/download/
+  ELECTRON_BUILDER_BINARIES_MIRROR: https://github.com/electron-userland/electron-builder-binaries/releases/download/
+
+jobs:
+  build:
+    name: Build universal DMG
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Embed contest keys (contest build, private repository only)
+        if: ${{ inputs.contest }}
+        env:
+          PRIVATE: ${{ github.event.repository.private }}
+          DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
+          ZHIPU_KEY: ${{ secrets.ZHIPU_KEY }}
+        run: |
+          if [ "$PRIVATE" != "true" ]; then
+            echo "::error::Refusing to build a DMG with API keys in a public repository: anyone could download it."
+            exit 1
+          fi
+          printf 'MAIN_VITE_DEEPSEEK_KEY=%s\nMAIN_VITE_ZHIPU_KEY=%s\n' "$DEEPSEEK_KEY" "$ZHIPU_KEY" > .env.contest.local
+          echo "Contest keys embedded."
+
+      - name: Logic tests and translations
+        run: npm test
+
+      - name: Package
+        run: |
+          if [ "${{ inputs.contest }}" = "true" ]; then
+            npm run dist:mac:contest -- --publish never
+          else
+            npm run dist:mac -- --publish never
+          fi
+
+      - name: Inspect the app bundle
+        run: |
+          APP="dist/mac-universal/Scholar Board.app"
+          echo "Architectures: $(lipo -archs "$APP/Contents/MacOS/Scholar Board")"
+          echo "Minimum macOS: $(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist")"
+          echo "Bundle id:     $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")"
+          lipo -archs "$APP/Contents/MacOS/Scholar Board" | grep -q x86_64
+          lipo -archs "$APP/Contents/MacOS/Scholar Board" | grep -q arm64
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign -dv "$APP" 2>&1 | grep -E 'Signature|Identifier|Format'
+          hdiutil verify dist/*.dmg
+          ls -lh dist/*.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScholarBoard-mac-universal
+          path: dist/*.dmg
+          retention-days: 30
+          compression-level: 0
+
+  test:
+    name: Test on ${{ matrix.label }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # GitHub no longer offers macOS 13 or 14 machines; macos-15-intel is the last Intel image.
+        include:
+          - os: macos-15
+            label: macOS 15 Sequoia · Apple Silicon
+            ai: true
+          - os: macos-15-intel
+            label: macOS 15 Sequoia · Intel
+            ai: true
+          - os: macos-26
+            label: macOS 26 Tahoe · Apple Silicon
+            ai: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: ScholarBoard-mac-universal
+          path: dist
+
+      - name: Install from the DMG
+        run: |
+          hdiutil attach dist/*.dmg -mountpoint /Volumes/ScholarBoard -nobrowse -quiet
+          cp -R "/Volumes/ScholarBoard/Scholar Board.app" /Applications/
+          hdiutil detach /Volumes/ScholarBoard -quiet
+          sw_vers
+          echo "CPU: $(uname -m)"
+
+      - name: Check for AI keys
+        env:
+          DEEPSEEK_KEY: ${{ secrets.DEEPSEEK_KEY }}
+          ZHIPU_KEY: ${{ secrets.ZHIPU_KEY }}
+        run: |
+          if [ -n "$DEEPSEEK_KEY" ]; then
+            echo "HAS_KEYS=1" >> "$GITHUB_ENV"
+            # for the local development build used by the AI tests below; never uploaded
+            printf 'MAIN_VITE_DEEPSEEK_KEY=%s\nMAIN_VITE_ZHIPU_KEY=%s\n' "$DEEPSEEK_KEY" "$ZHIPU_KEY" > .env.contest.local
+          fi
+
+      - name: Installed app starts and runs natively
+        if: ${{ !cancelled() }}
+        env:
+          SB_APP: /Applications/Scholar Board.app/Contents/MacOS/Scholar Board
+        run: node scripts/smoke-packaged.mjs ${{ !inputs.contest && '--no-ai' || '' }}
+
+      - name: macOS integration (installed app)
+        if: ${{ !cancelled() }}
+        env:
+          SB_APP: /Applications/Scholar Board.app/Contents/MacOS/Scholar Board
+        run: node scripts/smoke-mac.mjs
+
+      - name: Build for the end-to-end tests
+        if: ${{ !cancelled() }}
+        run: npx electron-vite build --mode contest
+
+      - name: Every page, light and dark
+        if: ${{ !cancelled() }}
+        run: node scripts/smoke.mjs
+
+      - name: Admissions module
+        if: ${{ !cancelled() }}
+        run: node scripts/smoke-admissions.mjs
+
+      - name: AI features (real APIs)
+        if: ${{ !cancelled() && matrix.ai && env.HAS_KEYS == '1' }}
+        run: |
+          node scripts/smoke-ai.mjs
+          node scripts/smoke-admissions.mjs --ai
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.os }}
+          path: scripts/out
+          retention-days: 14

@@ -1,0 +1,30 @@
+node_modules
+dist
+out
+.DS_Store
+*.log*
+
+# API keys — never commit
+.env
+.env.*
+!.env.example
+
+# local test fixtures (real notes, screenshots)
+fixtures/private
+scripts/out
+submission/
+
+# promo video: downloaded / generated media (rebuild with promo/README.md)
+promo/video/node_modules
+promo/video/public/stock/
+promo/video/public/app/
+promo/video/public/music/
+promo/video/public/sfx/
+promo/video/public/notebook-photo.png
+promo/video/*.log
+promo/music/
+promo/out/
+promo/capture/*.log
+promo/capture/*.json
+promo/research/*
+!promo/research/*.mjs

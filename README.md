@@ -1,0 +1,162 @@
+<div align="center">
+
+<img src="build/icon-mac.png" width="96" alt="Scholar Board">
+
+# Scholar Board
+
+**懂你课程的 AI 学习副驾**
+
+成绩、课表、作业、笔记、练习和升学规划，放进一个桌面应用。数据只存在你自己的电脑上。
+
+[![下载 Windows 版](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Windows-2B2A27?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/124512512/scholar-board/releases/latest)
+[![下载 macOS 版](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-macOS-2B2A27?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/124512512/scholar-board/releases/latest)
+
+[![Release](https://img.shields.io/github/v/release/124512512/scholar-board?color=C4552E&label=release)](https://github.com/124512512/scholar-board/releases)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-555)
+[![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/124512512/scholar-board?style=social)](https://github.com/124512512/scholar-board/stargazers)
+
+**中文** · [English](README.en.md)
+
+</div>
+
+![Scholar Board](docs/images/cover.png)
+
+## 为什么做它
+
+国际高中生的学习信息散在好几个地方：成绩在 Canvas，作业通知在微信群和 AP Classroom，笔记在纸上。每到周日晚上，要翻三个地方才知道明天交什么；想知道期末要考多少分才能拿 A，还得自己按学校规则手算。
+
+Scholar Board 把这些放在一起，再让 AI 帮你行动：整理通知、整理笔记、出题、分析错题、排复习、规划升学。
+
+## 它能做什么
+
+### 今日：打开就知道今天该做什么
+
+学年 GPA、待办、逾期和下一节课一行看完。AI 简报给出一句话结论和最多 4 条要点，点一下就打开对应任务。已上完的课自动折叠。
+
+<img src="docs/images/today.png" alt="今日页">
+
+### 成绩：按学校规则自动算 GPA
+
+按学校的分项权重、字母线和绩点表合成学段和学年成绩，算出加权 / 未加权 GPA。**目标计算器**告诉你：想拿 A，每个分项平均要达到多少。
+
+<img src="docs/images/grades-target.png" alt="成绩与目标计算器">
+
+### 日程：老师的通知，粘贴进来就变成待办
+
+课表从课程名里的节次自动解析，作业截止时间和 AI 安排的复习时段都显示在周视图里。把老师的微信通知或截图粘贴进“AI 识别通知”，它会拆成带课程和截止时间的待办，你确认后再添加。
+
+<img src="docs/images/planner.png" alt="日程周视图">
+
+### 笔记：手写笔记拍一张
+
+拍照转笔记会识别文字，把手绘图裁下来插在原位；AI 还能整理笔记、生成思维导图，并根据笔记出 AP 风格的选择题。做错的题进入错题本，AI 分析错因，找出薄弱点。
+
+<table>
+  <tr>
+    <td><img src="docs/images/photo-note.png" alt="拍照转笔记"></td>
+    <td><img src="docs/images/mindmap.png" alt="思维导图"></td>
+  </tr>
+  <tr>
+    <td align="center">拍照转笔记，手绘图保留在原位</td>
+    <td align="center">一键生成思维导图</td>
+  </tr>
+</table>
+
+### Scholar AI：说一句话，它帮你排好复习
+
+Scholar AI 是一个能调用 11 个工具的智能体：先查你的课表、待办、成绩、笔记、薄弱点和升学档案，再回答。需要新增待办、安排复习时段或加入路线图时，它只给出建议卡片，**你点确认后才会写入**。
+
+<img src="docs/images/demo-agent.gif" alt="Scholar AI 安排复习">
+
+### 升学规划：从今天的作业，到三年后的大学
+
+把 GPA、AP、标化成绩、活动和荣誉整理成申请档案。AI 推荐学校，按透明规则分为冲刺 / 匹配 / 稳妥（不给录取概率）；院校数据标明“AI 估计”，可以粘贴官网文字核实。路线图按学期排到申请截止，临近的里程碑自动进入待办。文书只给思路和修改意见，**不代写**。
+
+<table>
+  <tr>
+    <td><img src="docs/images/admissions-overview.png" alt="升学概览"></td>
+    <td><img src="docs/images/admissions-roadmap.png" alt="升学路线图"></td>
+  </tr>
+  <tr>
+    <td align="center">一屏看清申请准备进度</td>
+    <td align="center">按学期排好的路线图</td>
+  </tr>
+</table>
+
+### Windows 和 macOS，浅色和深色
+
+<table>
+  <tr>
+    <td><img src="docs/images/macos.png" alt="macOS 版"></td>
+    <td><img src="docs/images/today-dark.png" alt="深色模式"></td>
+  </tr>
+  <tr>
+    <td align="center">macOS 原生窗口和菜单，⌘ 快捷键</td>
+    <td align="center">深色模式</td>
+  </tr>
+</table>
+
+## 下载和安装
+
+到 [Releases](https://github.com/124512512/scholar-board/releases/latest) 下载：
+
+| 系统 | 文件 |
+| --- | --- |
+| Windows 10 / 11（x64） | `ScholarBoard-x.y.z-setup.exe` |
+| macOS 13 及以上（Apple 芯片和 Intel 通用） | `ScholarBoard-x.y.z-mac-universal.dmg` |
+
+- **Windows**：如果提示“Windows 已保护你的电脑”，点“更多信息 → 仍要运行”。安装包没有代码签名。
+- **macOS**：把 Scholar Board 拖进“应用程序”。应用没有经过 Apple 公证，第一次打开会被拦截：到“系统设置 → 隐私与安全性”，在底部点“仍要打开”。macOS 13、14 也可以按住 Control 点按应用，选“打开”。只需要确认一次。
+- 欢迎页选 **“体验演示数据”**，不需要 Canvas 账号就能看到全部功能。演示数据里的学生、老师和成绩都是虚构的。
+
+**AI 功能需要你自己的 API Key**，在“设置 → AI”里填写：
+
+- [DeepSeek](https://platform.deepseek.com/)：所有文字类 AI 功能（简报、识别通知、整理笔记、出题、错因分析、升学规划、Scholar AI）。
+- [智谱开放平台](https://open.bigmodel.cn/)：拍照识别手写笔记（GLM-4.5V）。
+
+Key 只加密保存在本机。不填 Key 时，成绩、课表、日程、笔记等非 AI 功能照常可用。
+
+## 支持哪些学校
+
+- **Canvas**：在“设置 → 数据 → 连接 Canvas”里填你学校的 Canvas 地址和自己生成的访问令牌，课程、成绩和作业会自动同步。
+- **成绩规则和作息**目前是苏州北美国际高级中学（SNA）的预设：分项权重、字母线、Regular / Honors / AP 绩点表和每天的节次。其他学校可以修改 [`grading.ts`](src/renderer/src/lib/grading.ts) 和 [`timetable.ts`](src/renderer/src/lib/timetable.ts)，欢迎提交 PR。
+- 不用 Canvas 也可以：手动添加课程和任务。
+
+## 隐私
+
+- 没有服务器。所有数据保存在本机（IndexedDB）；Canvas 令牌和 API Key 用系统加密保存（Windows DPAPI、macOS 钥匙串）。
+- 只有在你使用 AI 功能时，才会把这一次需要的内容（例如一条通知、一页笔记）发给 DeepSeek 或智谱。
+- AI 写入的任何内容（待办、复习时段、选校、里程碑）都要你先确认。
+
+## 从源码运行
+
+需要 Node.js 22 或以上。
+
+```bash
+git clone https://github.com/124512512/scholar-board.git
+cd scholar-board
+npm install
+cp .env.example .env.development.local   # 可选：填入 DeepSeek 和智谱的 Key，开发时使用
+npm run dev
+```
+
+| 命令 | 作用 |
+| --- | --- |
+| `npm test` | 成绩、课表、升学分档的逻辑测试和双语文案检查 |
+| `npm run build && npm run smoke` | 启动应用，逐页截图，检查控制台错误 |
+| `npm run dist` / `npm run dist:mac` | 打包 Windows 安装包 / macOS 通用 DMG（DMG 需要在 Mac 上打包） |
+
+推送到 `main` 后，GitHub Actions 会在 macOS 15、macOS 26（Apple 芯片）和 macOS 15（Intel）上打包并测试；推送 `v*` 标签会自动发布两个平台的安装包。国内网络下载 Electron 较慢，项目的 `.npmrc` 已配置 npmmirror 镜像。
+
+**技术栈**：Electron 45 · React 19 · TypeScript · Tailwind CSS 4 · Dexie（IndexedDB）· BlockNote · markmap · DeepSeek V4.1 · 智谱 GLM-4.5V / GLM-OCR
+
+## 关于
+
+苏州北美国际高级中学第一届 AI 智能体设计大赛参赛作品，团队 **求乐**。比赛要求的完整说明（运行方式、模型与外部服务、数据说明、组件许可证、已知问题）见 [docs/赛事说明.md](docs/赛事说明.md)。
+
+本项目在开发中大量使用 AI 编程助手（Claude Code）辅助生成代码；需求、产品设计、成绩规则和测试数据由团队提供并审核。
+
+如果它对你有用，欢迎点个 ⭐ Star，也欢迎提 Issue 和 PR。
+
+[MIT](LICENSE) © 求乐

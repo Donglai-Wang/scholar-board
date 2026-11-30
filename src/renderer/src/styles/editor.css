@@ -1,0 +1,85 @@
+/* BlockNote editor and markmap, aligned with the Scholar Board type scale. */
+
+.bn-container {
+  --bn-font-family: var(--font-sans);
+}
+
+.bn-container .bn-editor {
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.7;
+  padding-inline: 54px;
+  color: var(--text);
+}
+
+.bn-container .bn-editor .bn-block-content {
+  padding-block: 2px;
+}
+
+.bn-container .bn-editor [data-content-type='heading'][data-level='1'] h1,
+.bn-container .bn-editor [data-content-type='heading'] h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-top: 0.8em;
+}
+.bn-container .bn-editor [data-content-type='heading'] h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 0.9em;
+}
+.bn-container .bn-editor [data-content-type='heading'] h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 0.6em;
+}
+
+.bn-container .bn-editor table {
+  font-size: 14px;
+}
+.bn-container .bn-editor th,
+.bn-container .bn-editor td {
+  border-color: var(--border) !important;
+}
+
+.bn-container .bn-editor img {
+  border-radius: var(--radius-md);
+}
+
+.bn-container .bn-editor [data-content-type='quote'] blockquote,
+.bn-container .bn-editor blockquote {
+  border-left: 2px solid var(--border-strong);
+  color: var(--text-2);
+}
+
+.bn-container .bn-editor code {
+  font-size: 13.5px;
+}
+
+.bn-container .bn-editor .bn-inline-content:has(> .ProseMirror-trailingBreak:only-child)::before {
+  color: var(--text-3);
+}
+
+/* Menus and toolbars follow the app's quieter shapes. */
+.bn-container .mantine-Menu-dropdown,
+.bn-container .bn-toolbar,
+.bn-container .bn-suggestion-menu {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--elev-pop) !important;
+}
+
+/* Mind map */
+.sb-mindmap .markmap {
+  --markmap-font: 400 14px/20px var(--font-sans);
+  --markmap-text-color: var(--text);
+  --markmap-circle-open-bg: var(--bg-raised);
+  --markmap-code-bg: var(--bg-hover);
+  --markmap-code-color: var(--text-2);
+}
+.sb-mindmap .markmap-foreign,
+.sb-mindmap .markmap-foreign * {
+  color: var(--text) !important;
+  background: transparent !important;
+}
+.sb-mindmap .markmap-node > foreignObject > div > div {
+  padding: 2px 0;
+}
