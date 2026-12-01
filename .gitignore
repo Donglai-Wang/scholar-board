@@ -32,3 +32,6 @@ promo/research/*
 # promo v2 outputs (voice samples, renders)
 promo2/tts/samples/
 promo2/out/
+promo2/music/pool/
+promo2/video/public/music/
+promo2/video/public/sfx/
