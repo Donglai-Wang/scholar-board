@@ -1,4 +1,4 @@
-## Scholar Board v0.1.0
+## Scholar Board v0.1.1
 
 懂你课程的 AI 学习副驾 · An AI study copilot that knows your courses
 
@@ -6,8 +6,13 @@
 
 | 系统 / System | 文件 / File |
 | --- | --- |
-| Windows 10 / 11 (x64) | `ScholarBoard-0.1.0-setup.exe` |
-| macOS 13+ (Apple 芯片和 Intel 通用 / Apple Silicon & Intel) | `ScholarBoard-0.1.0-mac-universal.dmg` |
+| Windows 10 / 11 (x64) | `ScholarBoard-0.1.1-setup.exe` |
+| macOS 13+ (Apple 芯片和 Intel 通用 / Apple Silicon & Intel) | `ScholarBoard-0.1.1-mac-universal.dmg` |
+
+**本版更新 / Changes**
+
+- 安装包的发布者和版权信息改为作者 汪东来（Donglai Wang），功能与 v0.1.0 相同。
+- The installers now list the author, 汪东来 (Donglai Wang), as publisher and copyright holder. Features are the same as v0.1.0.
 
 **首次打开**
 
