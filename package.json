@@ -1,10 +1,13 @@
 {
   "name": "scholar-board",
   "productName": "Scholar Board",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An AI study copilot for high-school students on Canvas — GPA, schedule, notes and practice in one place.",
   "main": "./out/main/index.js",
-  "author": "汪东来 (Donglai Wang)",
+  "author": {
+    "name": "汪东来 / Donglai Wang",
+    "url": "https://github.com/Donglai-Wang"
+  },
   "license": "MIT",
   "private": true,
   "scripts": {

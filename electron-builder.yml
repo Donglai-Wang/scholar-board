@@ -1,5 +1,6 @@
 appId: cn.qiule.scholarboard
 productName: Scholar Board
+copyright: Copyright © 2026 汪东来 (Donglai Wang)
 directories:
   buildResources: build
 files:
