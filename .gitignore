@@ -28,3 +28,7 @@ promo/capture/*.log
 promo/capture/*.json
 promo/research/*
 !promo/research/*.mjs
+
+# promo v2 outputs (voice samples, renders)
+promo2/tts/samples/
+promo2/out/
