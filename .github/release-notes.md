@@ -29,4 +29,4 @@
 
 Daily brief · Grades & GPA with a target calculator · Timetable & planner · AI capture of teacher notices · Photo-to-notes, mind maps, AP-style practice · Mistake log & weak spots · College planning (school bands, roadmap, essay coaching) · Scholar AI agent
 
-苏州北美国际高级中学第一届 AI 智能体设计大赛参赛作品 · 求乐
+作者 / Author：汪东来（Donglai Wang） · 苏州北美国际高级中学第一届 AI 智能体设计大赛参赛作品

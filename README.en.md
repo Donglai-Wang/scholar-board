@@ -155,10 +155,10 @@ Pushes to `main` are built and tested by GitHub Actions on macOS 15 and macOS 26
 
 ## About
 
-Built by team **求乐** for the first AI Agent Design Contest at Suzhou North America High School. The contest write-up (how to run, models and services, data, component licenses, known issues) is in [docs/赛事说明.md](docs/赛事说明.md) (Chinese).
+Created by **Donglai Wang (汪东来)** ([@Donglai-Wang](https://github.com/Donglai-Wang)) for the first AI Agent Design Contest at Suzhou North America High School. The contest write-up (how to run, models and services, data, component licenses, known issues) is in [docs/赛事说明.md](docs/赛事说明.md) (Chinese).
 
-Much of the code was written with an AI coding assistant (Claude Code); requirements, product design, grading rules and test data were provided and reviewed by the team.
+Much of the code was written with an AI coding assistant (Claude Code); requirements, product design, grading rules and test data were provided and reviewed by the author.
 
 If it helps you, a ⭐ star is appreciated. Issues and pull requests are welcome.
 
-[MIT](LICENSE) © 求乐
+[MIT](LICENSE) © 2026 Donglai Wang (汪东来)

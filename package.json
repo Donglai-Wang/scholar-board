@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "An AI study copilot for high-school students on Canvas — GPA, schedule, notes and practice in one place.",
   "main": "./out/main/index.js",
-  "author": "求乐",
+  "author": "汪东来 (Donglai Wang)",
   "license": "MIT",
   "private": true,
   "scripts": {

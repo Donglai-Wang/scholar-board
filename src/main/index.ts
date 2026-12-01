@@ -226,7 +226,7 @@ app.whenReady().then(() => {
   if (isMac) {
     menuLocale = app.getPreferredSystemLanguages()[0] ?? app.getLocale()
     buildMacMenu()
-    app.setAboutPanelOptions({ applicationName: 'Scholar Board', applicationVersion: app.getVersion(), copyright: '求乐 · SNA' })
+    app.setAboutPanelOptions({ applicationName: 'Scholar Board', applicationVersion: app.getVersion(), copyright: '© 2026 汪东来 (Donglai Wang)' })
     if (!app.isPackaged) app.dock?.setIcon(icon)
   }
 
