@@ -10,6 +10,9 @@
   },
   "license": "MIT",
   "private": true,
+    "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "electron-vite dev",
     "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
