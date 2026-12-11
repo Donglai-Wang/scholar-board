@@ -15,6 +15,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-555)
 [![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Donglai-Wang/scholar-board?style=social)](https://github.com/Donglai-Wang/scholar-board/stargazers)
+[![TrueStars](https://truestars.dev/badge/donglai-wang/scholar-board.svg)](https://truestars.dev/r/donglai-wang/scholar-board/)
 
 **中文** · [English](README.en.md)
 
